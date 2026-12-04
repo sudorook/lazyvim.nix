@@ -31,6 +31,32 @@ imports = [ /home/<user>/.config/nvim/nix/module.nix ];
 To try it first, run `nix-shell` in the clone, then `nvim`. Your existing Neovim
 configuration is not changed.
 
+### Flakes and Home Manager
+
+Neither is required. With flakes, add this repository as an input with
+`flake = false` and import the module from it:
+
+```nix
+inputs.lazyvim = {
+  url = "github:<owner>/<repo>";
+  flake = false;
+};
+
+# In the NixOS configuration's modules:
+"${inputs.lazyvim}/nix/module.nix"
+```
+
+Keep the clone in `~/.config/nvim` on the same commit as the input. Set
+`NIX_PATH` to the flake's nixpkgs when running `nix/update-plugins.sh`.
+
+Home Manager can't import the module, but it can install the same Neovim:
+
+```nix
+home.packages =
+  (import /path/to/clone/nix/module.nix {inherit pkgs lib;})
+  .environment.systemPackages;
+```
+
 ### Other systems
 
 Install Neovim 0.11.4 or later, Git, a C compiler, `curl` and `unzip`. Mason
