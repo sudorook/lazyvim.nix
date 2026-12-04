@@ -13,6 +13,9 @@
     };
   };
 
+  # The one package whose name doesn't match its repository's.
+  "Comment.nvim" = pkgs.vimPlugins.comment-nvim;
+
   # R.nvim expects its own folder to be writable, which the store isn't.
   "R.nvim" = pkgs.vimPlugins.R-nvim.overrideAttrs {
     # It packs nvimcom with the store's read-only modes, so R can't unpack it.

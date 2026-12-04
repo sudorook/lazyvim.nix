@@ -1,7 +1,7 @@
 -- SPDX-FileCopyrightText: 2026 sudorook
 -- SPDX-License-Identifier: Apache-2.0
 
--- Set by the wrapper in nix/module.nix. When present, plugins, parsers and
+-- Set by the wrapper in nix/default.nix. When present, plugins, parsers and
 -- tools come from the Nix store and nothing is downloaded. When absent,
 -- lazy.nvim and mason install everything from upstream.
 local nix = vim.g.nix_lazyvim

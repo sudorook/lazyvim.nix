@@ -2,20 +2,13 @@
 -- SPDX-License-Identifier: Apache-2.0
 
 -- Personal formatter defaults, used only when the project doesn't configure the
--- formatter itself. `pattern` is a Lua pattern the config file must contain.
+-- formatter itself. If `pattern` is given, a config file must contain it to count.
 local function unless_configured(files, args, pattern)
   return function(_, ctx)
-    for _, file in
-      ipairs(vim.fs.find(files, {
-        path = ctx.dirname,
-        upward = true,
-        limit = math.huge,
-      }))
-    do
-      if
-        not pattern
-        or table.concat(vim.fn.readfile(file), "\n"):find(pattern)
-      then
+    local search = { path = ctx.dirname, upward = true, limit = math.huge }
+    for _, file in ipairs(vim.fs.find(files, search)) do
+      local text = table.concat(vim.fn.readfile(file), "\n")
+      if not pattern or text:find(pattern) then
         return {}
       end
     end

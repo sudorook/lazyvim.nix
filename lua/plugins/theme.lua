@@ -3,6 +3,12 @@
 
 return {
   {
+    "LazyVim/LazyVim",
+    opts = {
+      colorscheme = "nightfox",
+    },
+  },
+  {
     "sudorook/nightfox.nvim",
     branch = "tweak",
     lazy = true, -- loaded by the colorscheme

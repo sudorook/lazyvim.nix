@@ -3,14 +3,11 @@
 #
 # Try this checkout without installing it: run `nix-shell`, then `nvim`.
 {pkgs ? import <nixpkgs> {}}: let
-  module = import ./nix/module.nix {
-    inherit pkgs;
-    inherit (pkgs) lib;
-  };
+  lazyvim = import ./nix {inherit pkgs;};
 in
   pkgs.mkShellNoCC {
-    packages = module.environment.systemPackages;
-    inherit (module.system) checks;
+    packages = [lazyvim.neovim];
+    inherit (lazyvim) checkPlugins;
 
     # Mirror ~/.config with links, replacing only nvim with this checkout.
     shellHook = ''

@@ -4,14 +4,7 @@
 # Container image with Neovim, this config and all its tools. Build and load it:
 #   $(nix-build --no-out-link nix/image.nix) | podman load
 {pkgs ? import <nixpkgs> {}}: let
-  inherit (pkgs) lib;
-
-  module = import ./module.nix {inherit pkgs lib;};
-
-  config = lib.fileset.toSource {
-    root = ../.;
-    fileset = lib.fileset.unions [../init.lua ../lua ../lazyvim.json];
-  };
+  lazyvim = import ./. {inherit pkgs;};
 
   # Copy to the host's clipboard through the terminal. Many terminals refuse to
   # let programs read the clipboard, so paste returns Neovim's own last copy.
@@ -40,7 +33,7 @@ in
     tag = "latest";
 
     contents =
-      module.environment.systemPackages
+      [lazyvim.neovim]
       ++ (with pkgs; [
         bashInteractive
         coreutils
@@ -62,7 +55,7 @@ in
     extraCommands = ''
       mkdir -p root/.config work
       mkdir -m 1777 tmp
-      cp -r --no-preserve=mode ${config} root/.config/nvim
+      cp -r --no-preserve=mode ${lazyvim.config} root/.config/nvim
       mkdir root/.config/nvim/plugin
       cp ${clipboard} root/.config/nvim/plugin/clipboard.lua
       printf '[safe]\n\tdirectory = *\n' > root/.gitconfig

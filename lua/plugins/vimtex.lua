@@ -3,9 +3,9 @@
 
 return {
   {
-    "LazyVim/LazyVim",
-    opts = {
-      colorscheme = "nightfox",
+    "lervag/vimtex",
+    keys = {
+      { "<localLeader>l", false },
     },
   },
 }

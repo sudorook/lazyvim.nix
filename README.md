@@ -11,7 +11,7 @@ else.
 - **NixOS:** plugins, parsers and tools come from nixpkgs. Mason is disabled.
 - **Elsewhere:** lazy.nvim and Mason install everything from upstream.
 
-The Neovim wrapper in `nix/module.nix` sets `vim.g.nix_lazyvim`, which selects
+The Neovim wrapper in `nix/default.nix` sets `vim.g.nix_lazyvim`, which selects
 the mode.
 
 ## Install
@@ -52,9 +52,7 @@ Keep the clone in `~/.config/nvim` on the same commit as the input. Set
 Home Manager can't import the module, but it can install the same Neovim:
 
 ```nix
-home.packages =
-  (import /path/to/clone/nix/module.nix {inherit pkgs lib;})
-  .environment.systemPackages;
+home.packages = [(import /path/to/clone/nix {inherit pkgs;}).neovim];
 ```
 
 ### Other systems
@@ -72,7 +70,7 @@ Start `nvim` and wait for the plugins and tools to install.
 | Add or configure a plugin      | `lua/plugins/`                                |
 | Turn on a LazyVim extra        | `lazyvim.json`, or run `:LazyExtras`          |
 | Change something on NixOS only | `lua/nix/init.lua`                            |
-| Add a tool on NixOS            | `tools` in `nix/module.nix`                   |
+| Add a tool on NixOS            | `nix/tools.nix`                               |
 | Add a tool elsewhere           | `ensure_installed` in `lua/plugins/mason.lua` |
 
 On NixOS, run `nix/update-plugins.sh` after adding a plugin or extra, then
@@ -116,4 +114,4 @@ shortcut.
 
 ## License
 
-[Apache 2.0](LICENSE)
+[Apache 2.0](LICENSES/Apache-2.0.txt)

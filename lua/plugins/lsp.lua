@@ -2,13 +2,6 @@
 -- SPDX-License-Identifier: Apache-2.0
 
 return {
-  -- from tex extra
-  {
-    "lervag/vimtex",
-    keys = {
-      { "<localLeader>l", false },
-    },
-  },
   {
     "neovim/nvim-lspconfig",
     opts = {
@@ -41,17 +34,5 @@ return {
         },
       },
     },
-  },
-  -- from clangd extra
-  {
-    "mfussenegger/nvim-dap",
-    optional = true,
-    opts = function()
-      -- codelldb only listens on IPv4, but "localhost" can resolve to ::1.
-      local codelldb = require("dap").adapters.codelldb
-      if codelldb then
-        codelldb.host = "127.0.0.1"
-      end
-    end,
   },
 }

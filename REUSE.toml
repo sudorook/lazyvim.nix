@@ -5,6 +5,6 @@ version = 1
 
 # Files that can't contain comments
 [[annotations]]
-path = ["lazyvim.json", "nix/plugins.json"]
+path = ["lazyvim.json", "nix/plugins.txt"]
 SPDX-FileCopyrightText = "2026 sudorook"
 SPDX-License-Identifier = "Apache-2.0"
