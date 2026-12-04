@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 sudorook
+# SPDX-License-Identifier: Apache-2.0
+#
 # Try this checkout without installing it: run `nix-shell`, then `nvim`.
 {pkgs ? import <nixpkgs> {}}: let
   module = import ./nix/module.nix {

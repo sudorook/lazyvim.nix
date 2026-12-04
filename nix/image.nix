@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 sudorook
+# SPDX-License-Identifier: Apache-2.0
+#
 # Container image with Neovim, this config and all its tools. Build and load it:
 #   $(nix-build --no-out-link nix/image.nix) | podman load
 {pkgs ? import <nixpkgs> {}}: let

@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 sudorook
+# SPDX-License-Identifier: Apache-2.0
+
 # Regenerate plugins.json from the LazyVim in <nixpkgs> and this config. Run
 # after changing plugins or extras, or when a rebuild says the list is stale.
 set -euo pipefail

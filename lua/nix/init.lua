@@ -1,3 +1,6 @@
+-- SPDX-FileCopyrightText: 2026 sudorook
+-- SPDX-License-Identifier: Apache-2.0
+
 -- Overrides for Nix mode only; imported by lua/config/lazy.lua.
 
 vim.filetype.add({

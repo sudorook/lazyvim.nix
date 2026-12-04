@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 sudorook
+# SPDX-License-Identifier: Apache-2.0
+
+version = 1
+
+# Files that can't contain comments
+[[annotations]]
+path = ["lazyvim.json", "nix/plugins.json"]
+SPDX-FileCopyrightText = "2026 sudorook"
+SPDX-License-Identifier = "Apache-2.0"

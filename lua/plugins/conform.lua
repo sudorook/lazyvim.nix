@@ -1,3 +1,6 @@
+-- SPDX-FileCopyrightText: 2026 sudorook
+-- SPDX-License-Identifier: Apache-2.0
+
 -- Personal formatter defaults, used only when the project doesn't configure the
 -- formatter itself. `pattern` is a Lua pattern the config file must contain.
 local function unless_configured(files, args, pattern)

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 sudorook
+# SPDX-License-Identifier: Apache-2.0
+#
 # Plugins that are not in nixpkgs, or that replace the nixpkgs version. Keys are
 # lazy.nvim plugin names. Pinned by commit; change `rev` to update.
 {pkgs}: {

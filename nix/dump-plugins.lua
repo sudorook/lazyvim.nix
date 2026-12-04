@@ -1,3 +1,6 @@
+-- SPDX-FileCopyrightText: 2026 sudorook
+-- SPDX-License-Identifier: Apache-2.0
+
 -- Print the name of every plugin this config enables in Nix mode, one per line.
 -- Nothing is installed or loaded; the specs are only parsed.
 --
