@@ -28,3 +28,19 @@ rebuild fails if the list is out of date, including after a nixpkgs upgrade.
 - Not in nixpkgs: add it to `nix/extra-plugins.nix`.
 - Not wanted on NixOS: disable it in `lua/nix/init.lua`.
 - New language: add its tools to `nix/module.nix`.
+
+## Container image
+
+To use this on a system without Nix, such as Windows, build an image and copy it
+over:
+
+```sh
+$(nix-build --no-out-link nix/image.nix) | gzip > lazyvim.tar.gz
+```
+
+On the other system, load it once, then run it in the folder you want to edit:
+
+```sh
+podman load -i lazyvim.tar.gz
+podman run -it --rm -v "${PWD}:/work" lazyvim
+```
