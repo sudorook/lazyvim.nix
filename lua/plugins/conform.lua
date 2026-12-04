@@ -26,7 +26,8 @@ return {
     opts = {
       default_format_opts = { timeout_ms = 30000 },
       formatters_by_ft = { -- most associations are handled by LazyExtras
-        ["_"] = { "trim_whitespace" },
+        -- Everything else: the language server if it can format, else this
+        ["_"] = { "trim_whitespace", lsp_format = "prefer" },
         c = { "clang_format" },
         cpp = { "clang_format" },
         nix = { "alejandra" },

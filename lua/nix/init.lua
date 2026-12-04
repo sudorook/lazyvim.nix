@@ -1,10 +1,19 @@
 -- Overrides for Nix mode only; imported by lua/config/lazy.lua.
+
+vim.filetype.add({
+  pattern = {
+    [".*/playbooks/.*%.ya?ml"] = "yaml.ansible",
+    [".*/roles/.*/handlers/.*%.ya?ml"] = "yaml.ansible",
+    [".*/roles/.*/tasks/.*%.ya?ml"] = "yaml.ansible",
+  },
+})
+
 return {
   { "mason-org/mason.nvim", enabled = false },
   { "mason-org/mason-lspconfig.nvim", enabled = false },
   { "jay-babu/mason-nvim-dap.nvim", enabled = false },
 
-  -- Marked unfree in nixpkgs.
+  -- Marked unfree in nixpkgs. The patterns above replace its file detection.
   { "mfussenegger/nvim-ansible", enabled = false },
 
   {
@@ -19,6 +28,7 @@ return {
   -- Elsewhere, mason sets this up once bash-debug-adapter is installed.
   {
     "mfussenegger/nvim-dap",
+    optional = true,
     opts = function()
       local dap = require("dap")
       local bashdb = vim.fn.exepath("bashdb")

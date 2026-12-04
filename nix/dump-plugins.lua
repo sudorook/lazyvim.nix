@@ -1,7 +1,7 @@
 -- Print the name of every plugin this config enables in Nix mode, one per line.
 -- Nothing is installed or loaded; the specs are only parsed.
 --
--- Usage: nvim -u NONE -i NONE -l dump-plugins.lua <config> <lazy.nvim> <LazyVim>
+-- Usage: nvim --clean -i NONE -l dump-plugins.lua <config> <lazy.nvim> <LazyVim>
 local config, lazy, lazyvim = arg[1], arg[2], arg[3]
 
 vim.g.nix_lazyvim = { plugins = "/nonexistent", parsers = "/nonexistent" }

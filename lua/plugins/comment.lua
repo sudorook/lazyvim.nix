@@ -1,4 +1,10 @@
 return {
+  -- Otherwise this replaces the comment mapping below.
+  {
+    "folke/trouble.nvim",
+    optional = true,
+    keys = { { "<leader>cs", false } },
+  },
   {
     "numToStr/Comment.nvim",
     opts = {
