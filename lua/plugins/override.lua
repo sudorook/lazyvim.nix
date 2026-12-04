@@ -15,4 +15,12 @@ return {
       },
     },
   },
+  -- from clangd extra
+  {
+    "mfussenegger/nvim-dap",
+    opts = function()
+      -- codelldb only listens on IPv4, but "localhost" can resolve to ::1.
+      require("dap").adapters.codelldb.host = "127.0.0.1"
+    end,
+  },
 }
