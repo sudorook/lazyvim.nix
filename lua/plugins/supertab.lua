@@ -1,6 +1,7 @@
 return {
   {
     "Saghen/blink.cmp",
+    optional = true, -- let LazyVim choose the version on first install
     opts = {
       completion = {
         list = {
