@@ -17,6 +17,9 @@ rebuild:
 imports = [ /home/<user>/.config/nvim/nix/module.nix ];
 ```
 
+To try it first without installing anything, run `nix-shell` in the checkout, then
+`nvim`.
+
 ## Changing plugins on NixOS
 
 After adding a plugin or extra, run `nix/update-plugins.sh` and rebuild. The
