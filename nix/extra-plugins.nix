@@ -10,6 +10,17 @@
     };
   };
 
+  # R.nvim expects its own folder to be writable, which the store isn't.
+  "R.nvim" = pkgs.vimPlugins.R-nvim.overrideAttrs {
+    # It packs nvimcom with the store's read-only modes, so R can't unpack it.
+    postPatch = ''
+      substituteInPlace lua/r/server.lua \
+        --replace-fail '"--no-xattrs",' '"--no-xattrs", "--mode=u+w",'
+    '';
+    # It runs `make` here at startup; building now leaves that nothing to do.
+    buildPhase = "make -C rnvimserver";
+  };
+
   # For a plugin with no nixpkgs package:
   # "example.nvim" = pkgs.vimUtils.buildVimPlugin {
   #   pname = "example.nvim";

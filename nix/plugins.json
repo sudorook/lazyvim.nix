@@ -1,6 +1,7 @@
 {
   "Comment.nvim": "comment-nvim",
   "LazyVim": "LazyVim",
+  "R.nvim": null,
   "SchemaStore.nvim": "SchemaStore-nvim",
   "blink.cmp": "blink-cmp",
   "bufferline.nvim": "bufferline-nvim",

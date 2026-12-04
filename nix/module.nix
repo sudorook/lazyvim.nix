@@ -42,6 +42,13 @@
         --suffix PATH : ${lib.makeBinPath [pkgs.coreutils pkgs.procps]}
     '';
 
+  # R.nvim's companion R package. Otherwise it asks to install this at startup.
+  nvimcom = pkgs.rPackages.buildRPackage {
+    name = "nvimcom";
+    inherit (vimPlugins.R-nvim) src;
+    sourceRoot = "${vimPlugins.R-nvim.src.name}/nvimcom";
+  };
+
   tools = with pkgs; [
     # General
     curl
@@ -159,6 +166,10 @@
       "PATH"
       ":"
       (lib.makeBinPath tools)
+      "--suffix"
+      "R_LIBS_SITE"
+      ":"
+      "${nvimcom}/library"
       "--add-flags"
       ''--cmd "lua vim.g.nix_lazyvim = { plugins = '${plugins}', parsers = '${parsers}' }"''
     ];
