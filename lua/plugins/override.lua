@@ -6,11 +6,12 @@ return {
       { "<localLeader>l", false },
     },
   },
-  -- from r extra
   {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
+        bashls = {},
+        -- from r extra
         r_language_server = { enabled = vim.fn.executable("R") == 1 },
       },
     },

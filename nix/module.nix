@@ -32,6 +32,7 @@
     fd
     gcc
     git
+    gnumake
     lazygit
     nodejs
     ripgrep
@@ -106,6 +107,7 @@
 
     # Shell
     bash-language-server
+    bashdb
     fish
     shellcheck
     shfmt
