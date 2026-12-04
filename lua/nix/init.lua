@@ -15,4 +15,36 @@ return {
       opts.ensure_installed = {}
     end,
   },
+
+  -- Elsewhere, mason sets this up once bash-debug-adapter is installed.
+  {
+    "mfussenegger/nvim-dap",
+    opts = function()
+      local dap = require("dap")
+      local bashdb = vim.fn.exepath("bashdb")
+      dap.adapters.bashdb = {
+        type = "executable",
+        command = "bash-debug-adapter",
+      }
+      dap.configurations.sh = {
+        {
+          type = "bashdb",
+          request = "launch",
+          name = "Launch file",
+          program = "${file}",
+          cwd = "${workspaceFolder}",
+          pathBash = "bash",
+          pathBashdb = bashdb,
+          pathBashdbLib = vim.fs.normalize(bashdb .. "/../../share/bashdb"),
+          pathCat = "cat",
+          pathMkfifo = "mkfifo",
+          pathPkill = "pkill",
+          terminalKind = "integrated",
+          args = {},
+          argsString = "",
+          env = vim.empty_dict(),
+        },
+      }
+    end,
+  },
 }

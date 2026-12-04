@@ -26,6 +26,22 @@
     exec ${lib.getExe pkgs.vscode-js-debug} "$@"
   '';
 
+  # Connects nvim-dap to bashdb. Not in nixpkgs, so it comes from Open VSX.
+  bash-debug-adapter =
+    pkgs.runCommand "bash-debug-adapter-0.3.9" {
+      src = pkgs.fetchurl {
+        url = "https://open-vsx.org/api/rogalmic/bash-debug/0.3.9/file/rogalmic.bash-debug-0.3.9.vsix";
+        sha256 = "7fc154642bf3fcfa27a903fd44235bc902d93e737939c7b411ece6fe10f5f458";
+      };
+      nativeBuildInputs = [pkgs.makeWrapper pkgs.unzip];
+    } ''
+      mkdir -p $out/share
+      unzip -q $src 'extension/*' -d $out/share
+      makeWrapper ${lib.getExe pkgs.nodejs} $out/bin/bash-debug-adapter \
+        --add-flags $out/share/extension/out/bashDebug.js \
+        --suffix PATH : ${lib.makeBinPath [pkgs.coreutils pkgs.procps]}
+    '';
+
   tools = with pkgs; [
     # General
     curl
@@ -106,6 +122,7 @@
     rustfmt
 
     # Shell
+    bash-debug-adapter
     bash-language-server
     bashdb
     fish
@@ -138,7 +155,7 @@
     withNodeJs = true;
     withRuby = false;
     wrapperArgs = [
-      "--prefix"
+      "--suffix" # after PATH, so a project's own tools win
       "PATH"
       ":"
       (lib.makeBinPath tools)
