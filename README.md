@@ -63,6 +63,16 @@ those languages.
 
 Start `nvim` and wait for the plugins and tools to install.
 
+Tested on Arch Linux. Other Linux distributions should work the same way.
+
+- **macOS:** should work. Get the C compiler from the Xcode command line tools
+  (`xcode-select --install`). Not tested.
+- **Windows:** use the [container image](#container-image). A native install may
+  work, but building treesitter parsers needs a C compiler on `PATH`, and some
+  tools have no Windows version, including the Bash debugger. Not tested.
+- **Nix outside NixOS:** `nix/module.nix` works only on NixOS, and some tools in
+  `nix/tools.nix` don't build on macOS. Install as on other systems.
+
 ## Making changes
 
 | To                             | Edit                                          |
