@@ -14,6 +14,10 @@ else.
 The Neovim wrapper in `nix/default.nix` sets `vim.g.nix_lazyvim`, which selects
 the mode.
 
+This is a personal configuration. To make it your own, start with
+`lua/plugins/theme.lua`, which uses my fork of nightfox.nvim, then see
+[Making changes](#making-changes).
+
 ## Install
 
 Back up any existing `~/.config/nvim`, then clone this repository there. Use a
@@ -87,8 +91,56 @@ On NixOS, run `nix/update-plugins.sh` after adding a plugin or extra, then
 rebuild. The rebuild fails if the plugin list is out of date, which can also
 happen after a nixpkgs upgrade.
 
-If a plugin isn't in nixpkgs, add it to `nix/extra-plugins.nix`. Plugins there
-are pinned, so change `rev` to update them.
+### Add a plugin
+
+Create a file in `lua/plugins/` with a [lazy.nvim](https://lazy.folke.io) spec:
+
+```lua
+return {
+  { "author/plugin.nvim", opts = {} },
+}
+```
+
+Elsewhere, restart `nvim` and lazy.nvim installs it. On NixOS:
+
+1. Run `nix/update-plugins.sh`.
+2. Rebuild. If it stops with `plugin.nvim is not in nixpkgs`, add the plugin to
+   `nix/extra-plugins.nix`, following the example at the end of that file, and
+   rebuild again.
+
+To turn off one of LazyVim's plugins, add it with `enabled = false`, as in
+`lua/plugins/disable.lua`.
+
+### Use your own fork
+
+Point the spec at the fork. Elsewhere, that is all:
+
+```lua
+{ "you/plugin.nvim", branch = "my-branch" }
+```
+
+On NixOS, the spec's repository and branch are ignored, because plugins come
+from Nix. Also add the fork to `nix/extra-plugins.nix`:
+
+```nix
+"plugin.nvim" = pkgs.vimPlugins.plugin-nvim.overrideAttrs {
+  src = builtins.fetchGit {
+    url = "https://github.com/you/plugin.nvim.git";
+    ref = "my-branch";
+    rev = "<full commit hash>";
+  };
+};
+```
+
+- The key is the plugin's lazy.nvim name: the last part of the repository path.
+  If the fork's repository has a different name, use that name and run
+  `nix/update-plugins.sh`.
+- `rev` pins the version and `ref` names the branch it is on. Nix does not
+  follow the branch, so change `rev` to update.
+- If the plugin isn't in nixpkgs, use `pkgs.vimUtils.buildVimPlugin` instead, as
+  in the example at the end of the file.
+
+The `nightfox.nvim` entry is a working example.
 
 ## Good to know
 
