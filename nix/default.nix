@@ -29,11 +29,15 @@
   };
 
   # R.nvim's companion R package. Otherwise it asks to install this at startup.
-  nvimcom = pkgs.rPackages.buildRPackage {
-    name = "nvimcom";
-    inherit (vimPlugins.R-nvim) src;
-    sourceRoot = "${vimPlugins.R-nvim.src.name}/nvimcom";
-  };
+  # Built from the same source as the plugin, or R.nvim rejects it.
+  nvimcom = let
+    inherit (getPlugin "R.nvim") src;
+  in
+    pkgs.rPackages.buildRPackage {
+      name = "nvimcom";
+      inherit src;
+      sourceRoot = "${src.name}/nvimcom";
+    };
 
   neovim = pkgs.wrapNeovim pkgs.neovim-unwrapped {
     viAlias = true;
