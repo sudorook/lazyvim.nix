@@ -42,7 +42,7 @@ Neither is required. With flakes, add this repository as an input with
 
 ```nix
 inputs.lazyvim = {
-  url = "github:<owner>/<repo>";
+  url = "github:sudorook/lazyvim.nix";
   flake = false;
 };
 
