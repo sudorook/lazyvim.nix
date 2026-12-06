@@ -155,7 +155,8 @@ The `nightfox.nvim` entry is a working example.
 ## Container image
 
 To use this on a system without Nix, build an image and copy it over. It is
-about 11 GiB once loaded.
+about 11 GiB once loaded. Building needs Nix on Linux; on macOS, Nix also needs
+a Linux builder.
 
 ```sh
 $(nix-build --no-out-link nix/image.nix) | gzip > lazyvim.tar.gz
@@ -170,9 +171,15 @@ podman load -i lazyvim.tar.gz
 podman run -it --rm -v "${PWD}:/work" lazyvim
 ```
 
-Only files in that folder are kept. Yanking copies to the host's clipboard if
-the terminal supports OSC 52. To paste from the host, use the terminal's paste
-shortcut.
+Docker works the same way with `docker load` and `docker run`.
+
+- Only files in that folder are kept.
+- The config is copied in when the image is built. Rebuild the image after
+  changing it.
+- Neovim runs as root in the container. With rootless Podman, files it creates
+  belong to you on the host; with Docker, they belong to root.
+- Yanking copies to the host's clipboard if the terminal supports OSC 52. To
+  paste from the host, use the terminal's paste shortcut.
 
 ## License
 
