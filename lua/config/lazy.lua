@@ -36,7 +36,6 @@ local opts = {
     { import = "plugins" },
   },
   defaults = { lazy = false, version = false },
-  install = { colorscheme = { "nightfox" } },
   checker = { enabled = false },
   performance = {
     rtp = {
@@ -49,7 +48,8 @@ if nix then
   table.insert(opts.spec, { import = "nix" })
   -- The empty pattern matches every plugin, so all of them resolve to the store.
   opts.dev = { path = nix.plugins, patterns = { "" }, fallback = false }
-  opts.install.missing = false
+  opts.install = { missing = false }
+  opts.rocks = { enabled = false }
   opts.lockfile = vim.fn.stdpath("state") .. "/lazy-lock.json"
 end
 
